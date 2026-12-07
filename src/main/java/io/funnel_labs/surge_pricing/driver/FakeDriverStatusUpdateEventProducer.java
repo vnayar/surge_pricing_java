@@ -9,6 +9,7 @@ import java.util.Random;
 import java.util.stream.IntStream;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.annotation.Profile;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Service;
 /// Publishes DriverStatusUpdateEvent messages to Kafka as test data.
 @Slf4j
 @Service
+@Profile("fake")
 @RequiredArgsConstructor
 public class FakeDriverStatusUpdateEventProducer {
   private static final double MIN_LONGITUDE = 13.276805;

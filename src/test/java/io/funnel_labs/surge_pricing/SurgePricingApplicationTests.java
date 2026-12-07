@@ -22,12 +22,14 @@ import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.kafka.test.utils.ContainerTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.client.RestTestClient;
 import org.springframework.test.web.servlet.client.RestTestClient.ResponseSpec;
 import org.springframework.test.web.servlet.client.assertj.RestTestClientResponse;
 
 // A full integration test that loads all SpringBoot and Application beans.
 @SpringBootTest
+@ActiveProfiles("test")  // Explicit profile, so "dev" features such as fake producers are inactive.
 @EmbeddedKafka(
     controlledShutdown=true,
     //brokerProperties={"log.dir=target/embedded-kafka-logs/${random.uuid}"},
